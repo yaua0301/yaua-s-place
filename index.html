@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>口試簡報｜新聞框架對兵役審查機制改革支持度的影響：責任歸屬的中介效果</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --navy-dark: #0f243a;
+      --navy-light: #e8eff6;
+      --teal: #1e6b7b;
+      --teal-light: #e6f2f4;
+      --crimson: #8f2d3b;
+      --crimson-light: #f9ecee;
+      --slate: #475569;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --shadow-sm: 0 2px 8px rgba(15, 36, 58, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 36, 58, 0.10);
+      --radius: 12px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .nav-sections {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    .nav-tab.active {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 10px;
+      right: 10px;
+      height: 3px;
+      background: var(--navy);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .nav-tab.backup-tab {
+      color: var(--teal);
+      border: 1px dashed var(--teal);
+      margin-left: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .nav-tab.backup-tab.active {
+      background: var(--teal-light);
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .nav-tab.backup-tab.active::after {
+      display: none;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .timer-pill button:hover {
+      background: var(--teal-light);
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--slate);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #e2e8f0;
+      z-index: 99;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+      width: 8.33%;
+      transition: width 0.35s ease;
+    }
+
+    /* Main Deck Stage */
+    .stage {
+      position: fixed;
+      top: 59px;
+      bottom: 48px;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 32px;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      height: 100%;
+      max-height: 680px;
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 36px 48px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-y: auto;
+      animation: slideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .slide-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--navy-light);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .slide-badge.backup {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    /* Slide 1: Cover */
+    .cover-slide {
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f3f7fb 100%);
+    }
+
+    .cover-title {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.38;
+      margin-bottom: 16px;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 36px;
+    }
+
+    .cover-meta {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      padding: 20px 36px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .cover-meta span strong {
+      color: var(--navy);
+    }
+
+    .cover-footer {
+      position: absolute;
+      bottom: 24px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Generic Cards & Lists */
+    .bullet-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 20px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .info-row:hover {
+      transform: translateX(4px);
+      box-shadow: var(--shadow-sm);
+      background: #ffffff;
+    }
+
+    .info-row-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .info-row-desc {
+      font-size: 15px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    .gap-callout {
+      background: var(--navy-light);
+      border-left: 6px solid var(--navy);
+      padding: 16px 22px;
+      border-radius: 10px;
+    }
+
+    .gap-callout h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .gap-callout p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .purpose-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .purpose-card:hover, .purpose-card.selected {
+      border-color: var(--crimson);
+      box-shadow: 0 6px 18px rgba(143, 45, 59, 0.10);
+      transform: translateY(-2px);
+    }
+
+    .purpose-card h4 {
+      color: var(--crimson);
+      font-size: 17px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .purpose-tag {
+      font-size: 12px;
+      background: var(--crimson-light);
+      color: var(--crimson);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .purpose-card p {
+      font-size: 15px;
+      color: var(--slate);
+      line-height: 1.58;
+    }
+
+    /* Slide 4: Framing vs Attribution */
+    .theory-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .col-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 8px;
+      border-bottom: 2.5px solid var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .theory-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .theory-box:hover, .theory-box.active-box {
+      background: #ffffff;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theory-box h4 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .theory-box p {
+      font-size: 14.5px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    .attr-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .attr-row:hover, .attr-row.active-box {
+      background: #ffffff;
+      border-color: var(--crimson);
+    }
+
+    .attr-label {
+      font-weight: 800;
+      color: var(--crimson);
+      font-size: 16px;
+    }
+
+    .attr-desc {
+      font-size: 14.5px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    .interactive-hint-bar {
+      background: var(--teal-light);
+      color: var(--teal);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Slide 5: Scope */
+    .scope-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .scope-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 18px;
+      transition: all var(--transition);
+    }
+
+    .scope-item.include {
+      border-left: 6px solid var(--teal);
+    }
+
+    .scope-item.exclude {
+      border-left: 6px solid var(--crimson);
+    }
+
+    .scope-item.dimmed {
+      opacity: 0.32;
+    }
+
+    .scope-pill {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .scope-pill.in {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+
+    .scope-pill.out {
+      background: var(--crimson-light);
+      color: var(--crimson);
+    }
+
+    /* Slide 6 & 12: Clean Key Points */
+    .accent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .accent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .accent-bar {
+      width: 6px;
+      min-height: 26px;
+      align-self: stretch;
+      background: var(--teal);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Tables (Slide 7, 11, 13) */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .data-table thead th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .data-table tbody tr {
+      border-bottom: 1px solid #e2e8f0;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .data-table tbody tr:hover, .data-table tbody tr.row-active {
+      background: var(--navy-light);
+    }
+
+    .data-table td {
+      padding: 12px 16px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    .code-badge {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--navy-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* Slide 8: Interactive Path Model SVG */
+    .model-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .model-stage {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .svg-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    svg#modelSvg {
+      width: 100%;
+      max-height: 390px;
+      user-select: none;
+    }
+
+    .svg-node rect {
+      fill: #ffffff;
+      stroke: var(--navy);
+      stroke-width: 2.2;
+      rx: 8;
+      transition: all 0.22s;
+      cursor: pointer;
+    }
+
+    .svg-node:hover rect, .svg-node.active-node rect {
+      fill: var(--navy-light);
+      stroke: var(--teal);
+      stroke-width: 3;
+    }
+
+    .svg-node text {
+      font-family: inherit;
+      fill: var(--navy);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .svg-path-group {
+      cursor: pointer;
+    }
+
+    .svg-path-line {
+      stroke: #475569;
+      stroke-width: 2.4;
+      fill: none;
+      transition: all 0.22s;
+    }
+
+    .svg-path-line.dashed {
+      stroke-dasharray: 6 5;
+      stroke: var(--crimson);
+    }
+
+    .svg-path-group:hover .svg-path-line,
+    .svg-path-group.active-path .svg-path-line {
+      stroke: var(--teal);
+      stroke-width: 4;
+    }
+
+    .svg-path-group.dim-path {
+      opacity: 0.22;
+    }
+
+    .svg-path-label {
+      font-size: 14px;
+      font-weight: 800;
+      fill: var(--navy);
+      cursor: pointer;
+    }
+
+    .svg-path-group:hover .svg-path-label,
+    .svg-path-group.active-path .svg-path-label {
+      fill: var(--teal);
+    }
+
+    .inspector-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--teal);
+      border-radius: 12px;
+      padding: 18px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inspector-card h4 {
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .inspector-card p {
+      font-size: 14.5px;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    .inspector-stat {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--navy);
+      border-left: 3px solid var(--crimson);
+    }
+
+    /* Slide 9: Process Timeline */
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .step-box:hover, .step-box.active-step {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .step-box.active-step .step-num,
+    .step-box:hover .step-num {
+      color: #93c5fd;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-sub {
+      font-size: 12.5px;
+      opacity: 0.85;
+    }
+
+    /* Slide 10: Stimulus Comparison */
+    .stimulus-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stim-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stim-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all var(--transition);
+    }
+
+    .stim-card.dimmed {
+      opacity: 0.35;
+      transform: scale(0.98);
+    }
+
+    .stim-card.highlighted {
+      border-color: var(--teal);
+      box-shadow: 0 8px 24px rgba(30, 107, 123, 0.14);
+    }
+
+    .stim-mockup {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-bar {
+      height: 10px;
+      background: #1e3a5f;
+      border-radius: 4px;
+      width: 72%;
+    }
+
+    .mock-line {
+      height: 7px;
+      background: #cbd5e1;
+      border-radius: 3px;
+      width: 100%;
+    }
+
+    .mock-line.short { width: 65%; }
+
+    .mock-profile {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mock-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mock-chart {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 54px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mock-chart div {
+      background: var(--teal);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .control-box {
+      background: var(--crimson-light);
+      border: 1.5px solid var(--crimson);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .control-box h4 {
+      color: var(--crimson);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .control-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .control-box li::before {
+      content: "▪ ";
+      color: var(--crimson);
+      font-weight: 900;
+    }
+
+    /* Slide 12: Closing Banner */
+    .closing-banner {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+    }
+
+    /* Bottom Controls */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arrow-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Overview Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 36, 58, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 1040px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .ov-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #f8fafc;
+    }
+
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--navy);
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    .ov-card.backup {
+      border-style: dashed;
+      border-color: var(--teal);
+    }
+
+    .ov-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .ov-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 960px) {
+      .slide { padding: 24px; }
+      .grid-2, .model-stage, .stim-grid { grid-template-columns: 1fr; }
+      .timeline-steps { grid-template-columns: 1fr 1fr; }
+      .topbar { padding: 0 12px; }
+      .nav-tab { padding: 6px 8px; font-size: 12.5px; }
+      .timer-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <nav class="nav-sections" aria-label="簡報章節導覽">
+      <button class="nav-tab active" data-goto="0" data-sec="intro">緒論</button>
+      <button class="nav-tab" data-goto="3" data-sec="lit">文獻探討</button>
+      <button class="nav-tab" data-goto="8" data-sec="method">研究方法</button>
+      <button class="nav-tab" data-goto="11" data-sec="contrib">預期貢獻</button>
+      <button class="nav-tab backup-tab" data-goto="12" data-sec="backup">備用頁 (3)</button>
+    </nav>
+
+    <div class="topbar-controls">
+      <div class="timer-pill" title="15 分鐘口試計時器">
+        <span>⏱ <strong id="timerDisplay">15:00</strong></span>
+        <button id="timerToggle">開始</button>
+        <button id="timerReset">重設</button>
+      </div>
+      <button class="icon-btn" id="overviewBtn" title="總覽所有投影片 (O)">總覽</button>
+      <button class="icon-btn" id="fullscreenBtn" title="全螢幕切換 (F)">全螢幕</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide cover-slide active" data-sec="intro" data-title="封面：新聞框架對兵役審查機制改革支持度的影響">
+      <div class="slide-body" style="align-items: center;">
+        <h1 class="cover-title">新聞框架對兵役審查機制改革支持度的影響：<br>責任歸屬的中介效果</h1>
+        <p class="cover-subtitle">—以 2025 年臺灣藝人閃兵事件為例</p>
+        <div class="cover-meta">
+          <span><strong>研究生：</strong>陳彥憲</span>
+          <span><strong>指導教授：</strong>陳靜君 副教授</span>
+        </div>
+      </div>
+      <div class="cover-footer">
+        <span>國防大學政治作戰學院 新聞學系碩士班</span>
+        <span>使用鍵盤 ← → 或下方按鈕切換頁面</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Background & Motivation -->
+    <section class="slide" data-sec="intro" data-title="名人閃兵爭議下的兵役公平與制度信任">
+      <div class="slide-header">
+        <h2 class="slide-title">名人閃兵爭議下的兵役公平與制度信任</h2>
+        <span class="slide-badge">緒論｜研究背景</span>
+      </div>
+      <div class="slide-body">
+        <div class="bullet-stack">
+          <div class="info-row">
+            <div class="info-row-title">政策背景：義務役恢復一年制</div>
+            <div class="info-row-desc">自 2024 年起恢復一年義務役，兵役再次成為成年男性無可迴避的生命歷程與高度道德關注的公共議題。</div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-title">事件觸發：2025 年藝人閃兵事件</div>
+            <div class="info-row-desc">多起藝人涉嫌以不實資料規避兵役，引發社會對「誰應承擔國防責任」與「義務分配公平性」的強烈質疑。</div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-title">問題核心：高免役率與制度漏洞</div>
+            <div class="info-row-desc">112 年役男免役率高達 16%，政府啟動修法程序；藝人案顯示現行兵役體檢與免役審查機制可能存在結構性漏洞。</div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-title">媒體角色：敘事框架的解讀導向</div>
+            <div class="info-row-desc">媒體報導在「個別藝人道德缺失」與「制度審查程序缺失」之間的敘事重心切換，影響公眾如何歸咎責任與看待改革。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Research Gap & Objectives -->
+    <section class="slide" data-sec="intro" data-title="研究核心是框架如何改變責任判斷與改革態度">
+      <div class="slide-header">
+        <h2 class="slide-title">研究核心是框架如何改變責任判斷與改革態度</h2>
+        <span class="slide-badge">緒論｜缺口與目的</span>
+      </div>
+      <div class="slide-body">
+        <div class="gap-callout">
+          <h3>研究缺口</h3>
+          <p>現有研究較少處理同時牽涉「公眾人物道德違規」與「國家兵役制度公平」的複合議題，且對新聞框架如何透過責任歸屬影響政策支持的中介機制仍待補充。</p>
+        </div>
+        <div class="grid-2">
+          <div class="purpose-card" data-note="對應假設 H1a、H1b：檢視片段式與主題式框架對雙軸責任歸屬的直接效果。">
+            <h4>目的 (1) 框架與歸因 <span class="purpose-tag">H1a / H1b</span></h4>
+            <p>檢視不同新聞框架（片段式 vs 主題式）是否顯著影響受眾對閃兵案之個人與體制責任歸屬判斷。</p>
+          </div>
+          <div class="purpose-card" data-note="對應假設 H2：檢視新聞框架是否直接提升對兵役審查機制改革之支持度。">
+            <h4>目的 (2) 框架與態度 <span class="purpose-tag">H2</span></h4>
+            <p>檢視不同新聞框架是否直接影響受眾對涉案藝人之評價及對兵役審查機制改革之支持度。</p>
+          </div>
+          <div class="purpose-card" data-note="對應假設 H3a、H3b、H4：檢驗體制責任歸屬在框架與改革支持間的關鍵中介角色。">
+            <h4>目的 (3) 中介機制 <span class="purpose-tag">H3 / H4</span></h4>
+            <p>檢驗責任歸屬（尤其體制責任）是否在新聞框架與公眾政策態度之間扮演關鍵的中介角色。</p>
+          </div>
+          <div class="purpose-card" data-note="對應研究問題 RQ1：探究國家榮耀感是否調節新聞框架對兩類責任歸屬的影響效果。">
+            <h4>目的 (4) 調節變項 <span class="purpose-tag">RQ1</span></h4>
+            <p>探究國家榮耀感是否會調節新聞框架對責任歸屬的影響效果。</p>
+          </div>
+        </div>
+        <div class="interactive-hint-bar" id="purposeHint">💡 點擊上方任一「研究目的」卡片，查看對應的研究假設與檢驗焦點。</div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Framing & Attribution Theory -->
+    <section class="slide" data-sec="lit" data-title="片段式與主題式報導提供不同因果線索">
+      <div class="slide-header">
+        <h2 class="slide-title">片段式與主題式報導提供不同因果線索</h2>
+        <span class="slide-badge">文獻探討｜理論基礎</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="theory-col">
+            <div class="col-heading">新聞框架 (Iyengar, 1991)</div>
+            <div class="theory-box active-box" data-theory="片段式框架將焦點鎖定在涉案藝人的戲劇化情節，促使受眾將成因歸咎於個人道德選擇。">
+              <h4>片段式框架 (Episodic)</h4>
+              <p>聚焦於具體個案、特定當事人之敘事方式。呈現戲劇化、情緒渲染的情節，使受眾易於將注意力集中於個別行為者的選擇與後果。</p>
+            </div>
+            <div class="theory-box" data-theory="主題式框架呈現免役率 16% 與跨部門查核漏洞等脈絡，促使受眾將問題歸咎於制度結構。">
+              <h4>主題式框架 (Thematic)</h4>
+              <p>聚焦於社會現象之整體脈絡、制度背景或統計趨勢。將事件置於結構性因素中說明，引導受眾從脈絡化角度理解成因。</p>
+            </div>
+          </div>
+
+          <div class="theory-col">
+            <div class="col-heading">歸因理論 (Weiner, 1985)</div>
+            <div class="attr-row" data-theory="歸因焦點區分「內部（藝人性格/道德）」與「外部（體檢/審查制度）」，直接決定責任指向。">
+              <div class="attr-label">歸因焦點</div>
+              <div class="attr-desc">內部因素（能力、性格） vs 外部因素（環境、制度）。直接決定責任指向個人或體制。</div>
+            </div>
+            <div class="attr-row" data-theory="可控制性：若認為藝人蓄意造假屬可控行為，易引發憤怒與懲罰態度，而非制度修補。">
+              <div class="attr-label">可控制性</div>
+              <div class="attr-desc">行為者是否能控制該原因。可控歸因會引發憤怒並導向懲罰性態度；不可控歸因則傾向減輕責任。</div>
+            </div>
+            <div class="attr-row" data-theory="穩定性：若將問題歸因於持續存在的審查結構缺陷，受眾更傾向要求制度性的根本改革。">
+              <div class="attr-label">穩定性</div>
+              <div class="attr-desc">原因是否持續存在。穩定原因（如結構缺陷）會使受眾更傾向要求根本性的改變。</div>
+            </div>
+          </div>
+        </div>
+        <div class="interactive-hint-bar" id="theoryHint">💡 點擊任一理論方塊，查看其在本研究閃兵情境中的推論連結。</div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Scope Boundary -->
+    <section class="slide" data-sec="intro" data-title="研究的是審查機制改革，不是役期政策">
+      <div class="slide-header">
+        <h2 class="slide-title">研究的是審查機制改革，不是役期政策</h2>
+        <span class="slide-badge">緒論｜研究範疇界定</span>
+      </div>
+      <div class="slide-body">
+        <div class="scope-controls">
+          <button class="filter-btn active" data-scope="all">顯示全部</button>
+          <button class="filter-btn" data-scope="include">僅看納入範疇</button>
+          <button class="filter-btn" data-scope="exclude">僅看排除範疇</button>
+        </div>
+        <div class="bullet-stack">
+          <div class="scope-item include" data-cat="include">
+            <span class="scope-pill in">包含</span>
+            <span>作業規範、身分確認、醫療資料查核</span>
+          </div>
+          <div class="scope-item include" data-cat="include">
+            <span class="scope-pill in">包含</span>
+            <span>紀錄抽查、異常資料確認與通報</span>
+          </div>
+          <div class="scope-item exclude" data-cat="exclude">
+            <span class="scope-pill out">不包含</span>
+            <span>役期長短、徵募制度、整體國防預算</span>
+          </div>
+          <div class="scope-item exclude" data-cat="exclude">
+            <span class="scope-pill out">不等同</span>
+            <span>對藝人的好惡、抵制或懲罰態度</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: National Glorification -->
+    <section class="slide" data-sec="lit" data-title="國家認同的榮耀化面向：框架效果可能影響的條件">
+      <div class="slide-header">
+        <h2 class="slide-title">國家認同的榮耀化面向：框架效果可能影響的條件</h2>
+        <span class="slide-badge">文獻探討｜調節機制</span>
+      </div>
+      <div class="slide-body">
+        <div class="accent-list">
+          <div class="accent-item">
+            <div class="accent-bar"></div>
+            <div>不同於一般國家依附，強調<strong>優越評價</strong>及<strong>權威規範認可</strong></div>
+          </div>
+          <div class="accent-item">
+            <div class="accent-bar"></div>
+            <div><strong>開脫認知與動機推理：</strong>既有傾向可能影響負面資訊解讀</div>
+          </div>
+          <div class="accent-item">
+            <div class="accent-bar"></div>
+            <div>可能<strong>防衛制度</strong>，也可能替<strong>內團體藝人辯護</strong></div>
+          </div>
+          <div class="accent-item" style="background: var(--navy-light); border-color: var(--navy);">
+            <div class="accent-bar" style="background: var(--navy);"></div>
+            <div><strong>研究問題：</strong>兩類責任的框架效果，是否隨國家榮耀化影響而不同？</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Hypotheses Table -->
+    <section class="slide" data-sec="lit" data-title="研究假設與研究問題彙整">
+      <div class="slide-header">
+        <h2 class="slide-title">研究假設與研究問題彙整</h2>
+        <span class="slide-badge">文獻探討｜假設彙整</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table" id="hypTable">
+          <thead>
+            <tr>
+              <th style="width: 90px;">編號</th>
+              <th style="width: 220px;">變項路徑</th>
+              <th>預期效果與檢驗焦點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-method="檢定方法：獨立樣本 t 檢定｜判讀：片段式組個人責任平均數顯著高於主題式組。">
+              <td><span class="code-badge">H1a</span></td>
+              <td><strong>新聞框架 → 個人責任</strong></td>
+              <td>相較於主題式，片段式框架顯著提高「個人責任歸屬」。</td>
+            </tr>
+            <tr data-method="檢定方法：獨立樣本 t 檢定｜判讀：主題式組體制責任平均數顯著高於片段式組。">
+              <td><span class="code-badge">H1b</span></td>
+              <td><strong>新聞框架 → 體制責任</strong></td>
+              <td>相較於片段式，主題式框架顯著提高「體制責任歸屬」。</td>
+            </tr>
+            <tr data-method="檢定方法：獨立樣本 t 檢定｜判讀：主題式組改革支持度平均數顯著高於片段式組。">
+              <td><span class="code-badge">H2</span></td>
+              <td><strong>新聞框架 → 改革支持</strong></td>
+              <td>相較於片段式，主題式框架顯著提高「改革支持度」。</td>
+            </tr>
+            <tr data-method="檢定方法：線性迴歸分析｜判讀：個人責任歸屬的迴歸係數為負且達顯著。">
+              <td><span class="code-badge">H3a</span></td>
+              <td><strong>個人責任 → 改革支持</strong></td>
+              <td>個人責任歸屬越高，對兵役審查機制改革之支持度越低。</td>
+            </tr>
+            <tr data-method="檢定方法：線性迴歸分析｜判讀：體制責任歸屬的迴歸係數為正且達顯著。">
+              <td><span class="code-badge">H3b</span></td>
+              <td><strong>體制責任 → 改革支持</strong></td>
+              <td>體制責任歸屬越高，對兵役審查機制改革之支持度越高。</td>
+            </tr>
+            <tr data-method="檢定方法：PROCESS Model 4（簡單中介）｜判讀：間接效果 95% Bootstrap 信賴區間不包含 0。">
+              <td><span class="code-badge">H4</span></td>
+              <td><strong>中介效果路徑</strong></td>
+              <td>體制責任歸屬在新聞框架與改革支持度間具顯著中介效果。</td>
+            </tr>
+            <tr data-method="檢定方法：PROCESS Model 1（調節迴歸）｜判讀：檢驗「新聞框架 × 國家榮耀化」交互作用項。">
+              <td><span class="code-badge">RQ1</span></td>
+              <td><strong>調節效果路徑</strong></td>
+              <td>探究「國家榮耀化」是否調節新聞框架對責任歸屬的影響力。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="interactive-hint-bar" id="hypHint">💡 點擊任一列假設，可即時預覽對應的統計檢定方法與判讀重點。</div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Interactive Research Model -->
+    <section class="slide" data-sec="lit" data-title="研究架構圖（互動式路徑檢視）">
+      <div class="slide-header">
+        <h2 class="slide-title">研究架構圖</h2>
+        <span class="slide-badge">文獻探討｜理論模型</span>
+      </div>
+      <div class="slide-body">
+        <div class="model-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="filter-btn active" data-model-mode="all">完整架構</button>
+            <button class="filter-btn" data-model-mode="core">聚焦核心中介 (H1b → H3b / H4)</button>
+            <button class="filter-btn" data-model-mode="mod">聚焦調節路徑 (RQ1)</button>
+          </div>
+          <span style="font-size:13px; color:var(--muted);">點擊圖中路徑或變項方框查看細節</span>
+        </div>
+
+        <div class="model-stage">
+          <div class="svg-wrap">
+            <svg id="modelSvg" viewBox="0 0 760 410" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e6b7b" />
+                </marker>
+                <marker id="arrow-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8f2d3b" />
+                </marker>
+              </defs>
+
+              <!-- Paths -->
+              <!-- H1a: IV -> MeV1 -->
+              <g class="svg-path-group" data-path="H1a">
+                <line class="svg-path-line" x1="185" y1="205" x2="315" y2="120" marker-end="url(#arrow)" />
+                <text class="svg-path-label" x="232" y="152">H1a</text>
+              </g>
+
+              <!-- H1b: IV -> MeV2 -->
+              <g class="svg-path-group" data-path="H1b">
+                <line class="svg-path-line" x1="185" y1="225" x2="315" y2="310" marker-end="url(#arrow)" />
+                <text class="svg-path-label" x="232" y="292">H1b</text>
+              </g>
+
+              <!-- H2: IV -> DV -->
+              <g class="svg-path-group" data-path="H2">
+                <line class="svg-path-line" x1="185" y1="215" x2="570" y2="215" marker-end="url(#arrow)" />
+                <text class="svg-path-label" x="370" y="206">H2</text>
+              </g>
+
+              <!-- H3a: MeV1 -> DV -->
+              <g class="svg-path-group" data-path="H3a">
+                <line class="svg-path-line" x1="485" y1="120" x2="572" y2="205" marker-end="url(#arrow)" />
+                <text class="svg-path-label" x="536" y="152">H3a</text>
+              </g>
+
+              <!-- H3b: MeV2 -> DV -->
+              <g class="svg-path-group" data-path="H3b">
+                <line class="svg-path-line" x1="485" y1="310" x2="572" y2="225" marker-end="url(#arrow)" />
+                <text class="svg-path-label" x="536" y="292">H3b</text>
+              </g>
+
+              <!-- RQ1: MoV -> H1a & H1b -->
+              <g class="svg-path-group" data-path="RQ1">
+                <line class="svg-path-line dashed" x1="160" y1="88" x2="245" y2="162" marker-end="url(#arrow-crimson)" />
+                <line class="svg-path-line dashed" x1="130" y1="88" x2="240" y2="262" marker-end="url(#arrow-crimson)" />
+                <text class="svg-path-label" x="180" y="128" style="fill:#8f2d3b;">RQ1</text>
+              </g>
+
+              <!-- Nodes -->
+              <!-- MoV -->
+              <g class="svg-node" data-node="MoV" transform="translate(55, 22)">
+                <rect width="155" height="66" />
+                <text x="77" y="28" text-anchor="middle" font-size="14">調節變項 (MoV)</text>
+                <text x="77" y="49" text-anchor="middle" font-size="14">國家榮耀化</text>
+              </g>
+
+              <!-- IV -->
+              <g class="svg-node" data-node="IV" transform="translate(20, 175)">
+                <rect width="165" height="80" />
+                <text x="82" y="25" text-anchor="middle" font-size="14">自變項 (IV)</text>
+                <text x="82" y="46" text-anchor="middle" font-size="14">新聞框架</text>
+                <text x="82" y="66" text-anchor="middle" font-size="12.5" style="fill:#475569;">(片段式 / 主題式)</text>
+              </g>
+
+              <!-- MeV 1 -->
+              <g class="svg-node" data-node="MeV1" transform="translate(318, 72)">
+                <rect width="168" height="72" />
+                <text x="84" y="30" text-anchor="middle" font-size="14">中介變項 (MeV 1)</text>
+                <text x="84" y="52" text-anchor="middle" font-size="14">個人責任歸屬</text>
+              </g>
+
+              <!-- MeV 2 -->
+              <g class="svg-node" data-node="MeV2" transform="translate(318, 282)">
+                <rect width="168" height="72" />
+                <text x="84" y="30" text-anchor="middle" font-size="14">中介變項 (MeV 2)</text>
+                <text x="84" y="52" text-anchor="middle" font-size="14">體制責任歸屬</text>
+              </g>
+
+              <!-- DV -->
+              <g class="svg-node" data-node="DV" transform="translate(574, 175)">
+                <rect width="166" height="80" />
+                <text x="83" y="25" text-anchor="middle" font-size="14">因變項 (DV)</text>
+                <text x="83" y="46" text-anchor="middle" font-size="14">兵役審查機制</text>
+                <text x="83" y="66" text-anchor="middle" font-size="14">改革支持</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="inspector-card" id="modelInspector">
+            <div>
+              <h4 id="insTitle">核心路徑：體制責任中介</h4>
+              <p id="insDesc">新聞框架透過「體制責任歸屬」間接影響兵役審查機制改革支持度（H1b → H3b，即 H4 中介路徑），並對照「個人責任歸屬」路徑。</p>
+            </div>
+            <div class="inspector-stat" id="insStat">
+              <strong>檢定焦點：</strong>PROCESS Model 4（Bootstrap 95% CI 不包含 0）與 Model 1 調節迴歸。
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Experimental Procedure -->
+    <section class="slide" data-sec="method" data-title="前測先確認操弄，正式施測依序測量結果">
+      <div class="slide-header">
+        <h2 class="slide-title">前測先確認操弄，正式施測依序測量結果</h2>
+        <span class="slide-badge">研究方法｜實驗流程</span>
+      </div>
+      <div class="slide-body">
+        <div class="timeline-steps">
+          <div class="step-box" data-step="確認受試者年滿 18 歲、具中華民國國籍，並完成知情同意書閱讀。">
+            <div class="step-num">STEP 1</div>
+            <div class="step-title">知情同意與資格篩選</div>
+            <div class="step-sub">年滿 18 歲、國籍臺灣</div>
+          </div>
+          <div class="step-box active-step" data-step="透過 Qualtrics 隨機分派受試者至「組別 A：片段式框架」或「組別 B：主題式框架」閱讀單一新聞報導。">
+            <div class="step-num">STEP 2</div>
+            <div class="step-title">隨機分派與新聞閱讀</div>
+            <div class="step-sub">片段式 vs 主題式</div>
+          </div>
+          <div class="step-box" data-step="依序測量「個人責任歸屬」（4 題）、「體制責任歸屬」（4 題）與「改革支持度」（5 題），並含 1 題相對歸責參考指標。">
+            <div class="step-num">STEP 3</div>
+            <div class="step-title">主要變項測量</div>
+            <div class="step-sub">責任、支持度</div>
+          </div>
+          <div class="step-box" data-step="測量調節變項「國家榮耀化」（3 題）及「框架操弄檢核」（6 題：個案聚焦 3 題 / 制度脈絡 3 題）。">
+            <div class="step-num">STEP 4</div>
+            <div class="step-title">調節變項與操弄檢核</div>
+            <div class="step-sub">國家榮耀、檢核題</div>
+          </div>
+          <div class="step-box" data-step="蒐集人口統計控制變項，並於問卷最後提供事後說明（Debriefing），告知新聞素材為研究改編。">
+            <div class="step-num">STEP 5</div>
+            <div class="step-title">人口變項測量與事後說明</div>
+            <div class="step-sub">結束</div>
+          </div>
+        </div>
+
+        <div class="interactive-hint-bar" id="stepHint">📌 STEP 2：透過 Qualtrics 隨機分派受試者至「組別 A：片段式框架」或「組別 B：主題式框架」閱讀單一新聞報導。</div>
+
+        <div class="grid-2">
+          <div class="info-row" style="border-left-color: var(--crimson);">
+            <div class="info-row-title" style="color: var(--crimson);">前測階段 (N=60)</div>
+            <div class="info-row-desc">檢查素材框架感知差異、圖片清晰度、題目理解度。確保受試者能正確區分「個案聚焦」與「制度脈絡」。</div>
+          </div>
+          <div class="info-row" style="border-left-color: var(--crimson);">
+            <div class="info-row-title" style="color: var(--crimson);">樣本與招募</div>
+            <div class="info-row-desc">透過社群平台廣發邀請；Qualtrics 平臺隨機分派。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Stimulus Design -->
+    <section class="slide" data-sec="method" data-title="兩組隨機閱讀不同敘事重心的研究用新聞">
+      <div class="slide-header">
+        <h2 class="slide-title">兩組隨機閱讀不同敘事重心的研究用新聞</h2>
+        <span class="slide-badge">研究方法｜刺激物設計</span>
+      </div>
+      <div class="slide-body">
+        <div class="stimulus-controls">
+          <button class="filter-btn active" data-stim="both">雙組對照顯示</button>
+          <button class="filter-btn" data-stim="A">突顯組別 A（片段式）</button>
+          <button class="filter-btn" data-stim="B">突顯組別 B（主題式）</button>
+        </div>
+
+        <div class="stim-grid">
+          <div class="stim-card highlighted" id="stimA">
+            <h4 style="color:var(--navy); font-size:17px;">組別 A：片段式框架</h4>
+            <div class="stim-mockup">
+              <div class="mock-bar"></div>
+              <div class="mock-profile">
+                <div class="mock-avatar">宇翔</div>
+                <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+              </div>
+              <div class="mock-line"></div>
+              <div class="mock-line"></div>
+              <div class="mock-line short"></div>
+            </div>
+            <p style="font-size:14.5px; color:var(--slate); line-height:1.6;">聚焦「宇翔」個人背景、接觸仲介細節、司法偵辦時序。強調個案行為的戲劇性與個人後果。</p>
+          </div>
+
+          <div class="control-box">
+            <h4>控制與共同資訊</h4>
+            <ul>
+              <li>使用中性化名「宇翔」</li>
+              <li>保留共同案件導言</li>
+              <li>一致的司法程序結尾</li>
+              <li>避免明示改革預設立場</li>
+              <li>圖塊排版規格完全一致</li>
+            </ul>
+          </div>
+
+          <div class="stim-card highlighted" id="stimB">
+            <h4 style="color:var(--navy); font-size:17px;">組別 B：主題式框架</h4>
+            <div class="stim-mockup">
+              <div class="mock-bar" style="background:var(--teal); width:82%;"></div>
+              <div class="mock-chart">
+                <div style="height:45%;"></div>
+                <div style="height:68%;"></div>
+                <div style="height:90%; background:var(--crimson);"></div>
+                <div style="height:76%;"></div>
+              </div>
+              <div class="mock-line"></div>
+              <div class="mock-line short"></div>
+            </div>
+            <p style="font-size:14.5px; color:var(--slate); line-height:1.6;">呈現役男免役率高達 16% 之整體背景、醫療資料複檢環節缺失、跨部門查核機制。將事件連結至制度運作。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Measurement Table -->
+    <section class="slide" data-sec="method" data-title="變項測量：分開衡量責任與政策態度">
+      <div class="slide-header">
+        <h2 class="slide-title">變項測量：分開衡量責任與政策態度</h2>
+        <span class="slide-badge">研究方法｜量表與操作化</span>
+      </div>
+      <div class="slide-body">
+        <div style="font-weight:700; color:var(--navy); font-size:16px;">Table 1：研究變項測量摘要（共 22 題核心題項 ＋ 1 題相對歸責參考指標）</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>變項名稱</th>
+              <th style="width:100px;">測量題數</th>
+              <th>操作化焦點</th>
+              <th style="width:140px;">量尺類型</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>框架操弄檢核</strong></td>
+              <td>6 題</td>
+              <td>個案聚焦感知（3 題）／制度脈絡感知（3 題）</td>
+              <td>5 點同意量尺</td>
+            </tr>
+            <tr>
+              <td><strong>個人責任歸屬</strong></td>
+              <td>4 題</td>
+              <td>對涉案藝人行為成因、道德責任之歸咎</td>
+              <td>5 點同意量尺</td>
+            </tr>
+            <tr>
+              <td><strong>體制責任歸屬</strong></td>
+              <td>4 題</td>
+              <td>對審查機制缺失、資料查核不嚴之歸咎</td>
+              <td>5 點同意量尺</td>
+            </tr>
+            <tr>
+              <td><strong>改革支持度</strong></td>
+              <td>5 題</td>
+              <td>對核實身分、醫療資料真實性查證等措施之態度</td>
+              <td>5 點支持量尺</td>
+            </tr>
+            <tr>
+              <td><strong>國家榮耀化</strong></td>
+              <td>3 題</td>
+              <td>對國家道德優越性、權威規範認可度</td>
+              <td>5 點同意量尺</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="interactive-hint-bar">註：另設「相對歸責」題（1 題）作為個人與體制責任比例分配之參考指標。</div>
+      </div>
+    </section>
+
+    <!-- Slide 12: Expected Contributions & Conclusion -->
+    <section class="slide" data-sec="contrib" data-title="預期貢獻與結語">
+      <div class="slide-header">
+        <h2 class="slide-title">預期貢獻與結語</h2>
+        <span class="slide-badge">預期貢獻</span>
+      </div>
+      <div class="slide-body">
+        <div class="accent-list">
+          <div class="accent-item">
+            <div class="accent-bar"></div>
+            <div><strong>理論：</strong>釐清框架、責任判斷與具體改革支持的連結</div>
+          </div>
+          <div class="accent-item">
+            <div class="accent-bar"></div>
+            <div><strong>情境：</strong>結合名人爭議與制度程序的公共溝通</div>
+          </div>
+          <div class="accent-item">
+            <div class="accent-bar"></div>
+            <div><strong>限制：</strong>非機率招募、單一事件與版本、後測量測</div>
+          </div>
+          <div class="accent-item" style="background: var(--navy-light); border-color: var(--navy);">
+            <div class="accent-bar" style="background: var(--navy);"></div>
+            <div><strong>核心提問：</strong>如何報導 → 歸責給誰 → 是否支持改革？</div>
+          </div>
+        </div>
+        <div class="closing-banner">敬請 各位委員 指教</div>
+      </div>
+    </section>
+
+    <!-- Slide 13 (Backup 1): Statistical Test Matrix -->
+    <section class="slide" data-sec="backup" data-title="備用頁 1｜假設檢定與統計方法對照">
+      <div class="slide-header">
+        <h2 class="slide-title">備用｜假設檢定與統計方法對照</h2>
+        <span class="slide-badge backup">備用頁 1 / 3</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:80px;">假設</th>
+              <th style="width:270px;">檢驗內容</th>
+              <th style="width:220px;">檢定方法</th>
+              <th>判讀重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="code-badge">H1a</span></td>
+              <td>片段式組的個人責任歸屬高於主題式組。</td>
+              <td><strong>獨立樣本 t 檢定</strong></td>
+              <td>組間差異達顯著，且片段式組平均數較高，才符合預期。</td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">H1b</span></td>
+              <td>主題式組的體制責任歸屬高於片段式組。</td>
+              <td><strong>獨立樣本 t 檢定</strong></td>
+              <td>組間差異達顯著，且主題式組平均數較高。</td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">H2</span></td>
+              <td>主題式組的改革支持度高於片段式組。</td>
+              <td><strong>獨立樣本 t 檢定</strong></td>
+              <td>組間差異達顯著，且主題式組平均數較高。</td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">H3a</span></td>
+              <td>個人責任歸屬越高，改革支持度越低。</td>
+              <td><strong>線性迴歸分析</strong></td>
+              <td>個人責任的迴歸係數為負，且達顯著。</td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">H3b</span></td>
+              <td>體制責任歸屬越高，改革支持度越高。</td>
+              <td><strong>線性迴歸分析</strong></td>
+              <td>體制責任的迴歸係數為正，且達顯著。</td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">H4</span></td>
+              <td>體制責任歸屬中介新聞框架與改革支持度的關係。</td>
+              <td><strong>簡單中介分析：PROCESS Model 4</strong>，搭配 Bootstrap 信賴區間</td>
+              <td>間接效果的 95% Bootstrap 信賴區間不包含 0。</td>
+            </tr>
+            <tr>
+              <td><span class="code-badge">RQ1</span></td>
+              <td>國家榮耀化是否調節新聞框架對兩類責任歸屬的影響。</td>
+              <td><strong>調節迴歸：PROCESS Model 1</strong>，兩類責任各分析一次</td>
+              <td>檢驗「新聞框架 × 國家榮耀化」交互作用項，而不是只看國家榮耀化本身是否顯著。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Slide 14 (Backup 2): Core Literature Division -->
+    <section class="slide" data-sec="backup" data-title="備用頁 2｜核心文獻的分工">
+      <div class="slide-header">
+        <h2 class="slide-title">備用｜核心文獻的分工</h2>
+        <span class="slide-badge backup">備用頁 2 / 3｜15 分鐘版 v0.3</span>
+      </div>
+      <div class="slide-body">
+        <div class="accent-list">
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>框架：</strong>Entman（1993）；Iyengar（1991）</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>歸因／責任：</strong>Heider（1958）；Weiner（1985）；Boukes（2022）</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>政策：</strong>Hart（2011）；Springer 與 Harwood（2015）</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>榮耀化：</strong>Roccas 等人（2006）；Li 等人（2023）</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>動機推理：</strong>Kunda（1990）；Boyer 等人（2024）</div></div>
+        </div>
+        <div style="font-size:13px; color:var(--muted);">資料依據：陳彥憲論文前三章（上傳 1112 版）；文獻作者年份依原稿。</div>
+      </div>
+    </section>
+
+    <!-- Slide 15 (Backup 3): Hypotheses & Coefficient Directions -->
+    <section class="slide" data-sec="backup" data-title="備用頁 3｜假設與係數方向">
+      <div class="slide-header">
+        <h2 class="slide-title">備用｜假設與係數方向</h2>
+        <span class="slide-badge backup">備用頁 3 / 3｜15 分鐘版 v0.3</span>
+      </div>
+      <div class="slide-body">
+        <div class="accent-list">
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>自變項編碼：</strong>X = 0 片段式，1 主題式</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>H1a / H1b：</strong>H1a：X → 個人責任負向；H1b：X → 體制責任正向</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>H2：</strong>主題式組改革支持較高（組別總體差異）</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>H3 / H4：</strong>H3a 負向 ／ H3b 正向；H4 正式中介為體制責任</div></div>
+          <div class="accent-item"><div class="accent-bar"></div><div><strong>RQ1：</strong>榮耀化調節兩條 X → 責任路徑</div></div>
+        </div>
+        <div style="font-size:13px; color:var(--muted);">資料依據：陳彥憲論文前三章（上傳 1112 版）；文獻作者年份依原稿。</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Controls -->
+  <footer class="bottombar">
+    <div id="pageLabel">Page 1 of 12（另含 3 頁備用簡報）</div>
+    <div class="nav-arrows">
+      <button class="arrow-btn" id="prevBtn">← 上一頁</button>
+      <button class="arrow-btn" id="nextBtn">下一頁 →</button>
+    </div>
+  </footer>
+
+  <!-- Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 style="color:var(--navy); font-size:19px;">簡報總覽（點擊快速跳轉）</h3>
+        <button class="icon-btn" id="closeOverview">關閉 (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const navTabs = Array.from(document.querySelectorAll(".nav-tab"));
+      const progressFill = document.getElementById("progressFill");
+      const pageLabel = document.getElementById("pageLabel");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const overviewModal = document.getElementById("overviewModal");
+      const overviewGrid = document.getElementById("overviewGrid");
+
+      let current = 0;
+
+      function goToSlide(idx) {
+        if (idx < 0 || idx >= slides.length) return;
+        slides[current].classList.remove("active");
+        current = idx;
+        slides[current].classList.add("active");
+
+        const sec = slides[current].dataset.sec;
+        navTabs.forEach(t => t.classList.toggle("active", t.dataset.sec === sec));
+
+        const mainCount = 12;
+        if (current < mainCount) {
+          pageLabel.textContent = `Page ${current + 1} of ${mainCount}（另含 3 頁備用簡報）`;
+          progressFill.style.width = `${((current + 1) / mainCount) * 100}%`;
+        } else {
+          pageLabel.textContent = `備用頁 ${current - mainCount + 1} of 3（Q&A 補充資料）`;
+          progressFill.style.width = "100%";
+        }
+
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      navTabs.forEach(tab => {
+        tab.addEventListener("click", () => goToSlide(Number(tab.dataset.goto)));
+      });
+
+      prevBtn.addEventListener("click", () => goToSlide(current - 1));
+      nextBtn.addEventListener("click", () => goToSlide(current + 1));
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        if (overviewModal.classList.contains("open")) {
+          if (e.key === "Escape") overviewModal.classList.remove("open");
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          goToSlide(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goToSlide(current - 1);
+        } else if (e.key === "Home") {
+          goToSlide(0);
+        } else if (e.key === "End") {
+          goToSlide(11);
+        } else if (e.key.toLowerCase() === "o") {
+          openOverview();
+        } else if (e.key.toLowerCase() === "b") {
+          goToSlide(current >= 12 ? 0 : 12);
+        } else if (e.key.toLowerCase() === "f") {
+          toggleFullscreen();
+        }
+      });
+
+      // Overview Modal
+      function openOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach((s, i) => {
+          const card = document.createElement("div");
+          const isBackup = i >= 12;
+          card.className = `ov-card ${i === current ? "current" : ""} ${isBackup ? "backup" : ""}`;
+          card.innerHTML = `
+            <div class="ov-num">${isBackup ? `備用頁 ${i - 11}` : `Page ${i + 1}`}</div>
+            <div class="ov-title">${s.dataset.title || ""}</div>
+          `;
+          card.addEventListener("click", () => {
+            goToSlide(i);
+            overviewModal.classList.remove("open");
+          });
+          overviewGrid.appendChild(card);
+        });
+        overviewModal.classList.add("open");
+      }
+
+      document.getElementById("overviewBtn").addEventListener("click", openOverview);
+      document.getElementById("closeOverview").addEventListener("click", () => overviewModal.classList.remove("open"));
+      overviewModal.addEventListener("click", (e) => {
+        if (e.target === overviewModal) overviewModal.classList.remove("open");
+      });
+
+      // Fullscreen
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+      document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+
+      // 15-min Timer
+      let secondsLeft = 15 * 60;
+      let timerId = null;
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerToggle = document.getElementById("timerToggle");
+      const timerReset = document.getElementById("timerReset");
+
+      function renderTimer() {
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+        const s = String(secondsLeft % 60).padStart(2, "0");
+        timerDisplay.textContent = `${m}:${s}`;
+        timerDisplay.style.color = secondsLeft <= 120 ? "#8f2d3b" : "";
+      }
+
+      timerToggle.addEventListener("click", () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          timerToggle.textContent = "繼續";
+        } else {
+          timerId = setInterval(() => {
+            if (secondsLeft > 0) {
+              secondsLeft--;
+              renderTimer();
+            } else {
+              clearInterval(timerId);
+              timerId = null;
+              timerToggle.textContent = "結束";
+            }
+          }, 1000);
+          timerToggle.textContent = "暫停";
+        }
+      });
+
+      timerReset.addEventListener("click", () => {
+        clearInterval(timerId);
+        timerId = null;
+        secondsLeft = 15 * 60;
+        timerToggle.textContent = "開始";
+        renderTimer();
+      });
+
+      // Slide 3: Purpose cards
+      const purposeCards = document.querySelectorAll(".purpose-card");
+      const purposeHint = document.getElementById("purposeHint");
+      purposeCards.forEach(c => {
+        c.addEventListener("click", () => {
+          purposeCards.forEach(x => x.classList.remove("selected"));
+          c.classList.add("selected");
+          purposeHint.textContent = "📌 " + c.dataset.note;
+        });
+      });
+
+      // Slide 4: Theory boxes
+      const theoryItems = document.querySelectorAll(".theory-box, .attr-row");
+      const theoryHint = document.getElementById("theoryHint");
+      theoryItems.forEach(el => {
+        el.addEventListener("click", () => {
+          theoryItems.forEach(x => x.classList.remove("active-box"));
+          el.classList.add("active-box");
+          theoryHint.textContent = "📌 " + el.dataset.theory;
+        });
+      });
+
+      // Slide 5: Scope Filter
+      const scopeBtns = document.querySelectorAll("[data-scope]");
+      const scopeItems = document.querySelectorAll(".scope-item");
+      scopeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          scopeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.scope;
+          scopeItems.forEach(item => {
+            item.classList.toggle("dimmed", f !== "all" && item.dataset.cat !== f);
+          });
+        });
+      });
+
+      // Slide 7: Hypotheses Table
+      const hypRows = document.querySelectorAll("#hypTable tbody tr");
+      const hypHint = document.getElementById("hypHint");
+      hypRows.forEach(row => {
+        row.addEventListener("click", () => {
+          hypRows.forEach(r => r.classList.remove("row-active"));
+          row.classList.add("row-active");
+          hypHint.textContent = "📊 " + row.dataset.method;
+        });
+      });
+
+      // Slide 8: Interactive SVG Model
+      const pathDetails = {
+        H1a: {
+          title: "H1a：新聞框架 → 個人責任歸屬",
+          desc: "相較於主題式，片段式框架聚焦於「宇翔」個案細節與道德缺失，顯著提高「個人責任歸屬」（X=0 片段式，1 主題式，係數預期為負向）。",
+          stat: "檢定：獨立樣本 t 檢定（片段式組平均數顯著較高）。"
+        },
+        H1b: {
+          title: "H1b：新聞框架 → 體制責任歸屬",
+          desc: "相較於片段式，主題式框架呈現 16% 免役率與跨部門查核漏洞，顯著提高「體制責任歸屬」（係數預期為正向）。",
+          stat: "檢定：獨立樣本 t 檢定（主題式組平均數顯著較高）。"
+        },
+        H2: {
+          title: "H2：新聞框架 → 改革支持度",
+          desc: "相較於片段式，主題式框架能引導受眾從結構角度思考制度修補，直接提高對「兵役審查機制改革」之支持度。",
+          stat: "檢定：獨立樣本 t 檢定（主題式組改革支持較高）。"
+        },
+        H3a: {
+          title: "H3a：個人責任歸屬 → 改革支持度",
+          desc: "受眾若越將事件歸咎於涉案藝人個人道德或行為失當，越傾向採取懲罰性態度，對審查制度改革之支持度越低。",
+          stat: "檢定：線性迴歸分析（個人責任迴歸係數為負且達顯著）。"
+        },
+        H3b: {
+          title: "H3b：體制責任歸屬 → 改革支持度",
+          desc: "受眾若越認為問題出在體檢與免役審查制度失靈，對作業規範、身分核實與醫療資料查核改革之支持度越高。",
+          stat: "檢定：線性迴歸分析（體制責任迴歸係數為正且達顯著）。"
+        },
+        RQ1: {
+          title: "RQ1：國家榮耀化的調節效果",
+          desc: "國家榮耀化強調優越評價與權威規範認可，可能透過動機推理防衛制度或替內團體藝人辯護，進而調節新聞框架對兩類責任歸屬的影響力。",
+          stat: "檢定：PROCESS Model 1 調節迴歸，檢驗「新聞框架 × 國家榮耀化」交互作用項。"
+        }
+      };
+
+      const nodeDetails = {
+        IV: { title: "自變項 (IV)：新聞框架", desc: "採線上組間實驗隨機分派，比較「片段式框架 (X=0)」與「主題式框架 (X=1)」兩組研究用新聞刺激物。", stat: "操弄檢核：個案聚焦感知 (3 題) / 制度脈絡感知 (3 題)。" },
+        MoV: { title: "調節變項 (MoV)：國家榮耀化", desc: "衡量個體對國家的道德優越性與權威規範認可程度，探究其是否調節框架對雙軸責任歸屬的因果效果。", stat: "測量：3 題 5 點同意量尺。" },
+        MeV1: { title: "中介變項 (MeV 1)：個人責任歸屬", desc: "衡量受眾對涉案藝人行為成因、道德責任之歸咎程度。", stat: "測量：4 題 5 點同意量尺。" },
+        MeV2: { title: "中介變項 (MeV 2)：體制責任歸屬", desc: "衡量受眾對兵役審查機制缺失、醫療資料查核不嚴之歸咎程度，為本研究核心中介路徑 (H4)。", stat: "測量：4 題 5 點同意量尺｜PROCESS Model 4。" },
+        DV: { title: "因變項 (DV)：兵役審查機制改革支持", desc: "衡量受眾對核實身分、醫療資料真實性查證、異常通報等具體程序修補措施的支持態度（非役期政策）。", stat: "測量：5 題 5 點支持量尺。" }
+      };
+
+      const insTitle = document.getElementById("insTitle");
+      const insDesc = document.getElementById("insDesc");
+      const insStat = document.getElementById("insStat");
+      const pathGroups = document.querySelectorAll(".svg-path-group");
+      const svgNodes = document.querySelectorAll(".svg-node");
+      const modeBtns = document.querySelectorAll("[data-model-mode]");
+
+      pathGroups.forEach(pg => {
+        pg.addEventListener("click", () => {
+          pathGroups.forEach(x => x.classList.remove("active-path"));
+          svgNodes.forEach(n => n.classList.remove("active-node"));
+          pg.classList.add("active-path");
+          const d = pathDetails[pg.dataset.path];
+          if (d) {
+            insTitle.textContent = d.title;
+            insDesc.textContent = d.desc;
+            insStat.innerHTML = "<strong>檢定焦點：</strong>" + d.stat;
+          }
+        });
+      });
+
+      svgNodes.forEach(nd => {
+        nd.addEventListener("click", () => {
+          pathGroups.forEach(x => x.classList.remove("active-path"));
+          svgNodes.forEach(n => n.classList.remove("active-node"));
+          nd.classList.add("active-node");
+          const d = nodeDetails[nd.dataset.node];
+          if (d) {
+            insTitle.textContent = d.title;
+            insDesc.textContent = d.desc;
+            insStat.innerHTML = "<strong>變項規格：</strong>" + d.stat;
+          }
+        });
+      });
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          modeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const mode = btn.dataset.modelMode;
+          pathGroups.forEach(pg => {
+            pg.classList.remove("dim-path", "active-path");
+            const p = pg.dataset.path;
+            if (mode === "core") {
+              if (p === "H1b" || p === "H3b") pg.classList.add("active-path");
+              else pg.classList.add("dim-path");
+            } else if (mode === "mod") {
+              if (p === "RQ1" || p === "H1a" || p === "H1b") pg.classList.add("active-path");
+              else pg.classList.add("dim-path");
+            }
+          });
+          if (mode === "core") {
+            insTitle.textContent = "核心路徑 (H4)：新聞框架 → 體制責任 → 改革支持";
+            insDesc.textContent = "主題式框架提高體制責任歸屬 (H1b)，進而提升對兵役審查機制改革的支持度 (H3b)。";
+            insStat.innerHTML = "<strong>檢定焦點：</strong>PROCESS Model 4，間接效果 95% Bootstrap CI 不包含 0。";
+          } else if (mode === "mod") {
+            insTitle.textContent = "調節路徑 (RQ1)：國家榮耀化 × 新聞框架";
+            insDesc.textContent = "檢驗國家榮耀化是否調節新聞框架對「個人責任 (H1a)」與「體制責任 (H1b)」的歸因效果。";
+            insStat.innerHTML = "<strong>檢定焦點：</strong>PROCESS Model 1，兩類責任各分析一次。";
+          } else {
+            insTitle.textContent = "核心路徑：體制責任中介";
+            insDesc.textContent = "新聞框架透過「體制責任歸屬」間接影響兵役審查機制改革支持度（H1b → H3b，即 H4 中介路徑），並對照「個人責任歸屬」路徑。";
+            insStat.innerHTML = "<strong>檢定焦點：</strong>PROCESS Model 4（Bootstrap 95% CI 不包含 0）與 Model 1 調節迴歸。";
+          }
+        });
+      });
+
+      // Slide 9: Timeline Steps
+      const stepBoxes = document.querySelectorAll(".step-box");
+      const stepHint = document.getElementById("stepHint");
+      stepBoxes.forEach(sb => {
+        sb.addEventListener("click", () => {
+          stepBoxes.forEach(x => x.classList.remove("active-step"));
+          sb.classList.add("active-step");
+          const num = sb.querySelector(".step-num").textContent;
+          stepHint.textContent = `📌 ${num}：${sb.dataset.step}`;
+        });
+      });
+
+      // Slide 10: Stimulus Toggle
+      const stimBtns = document.querySelectorAll("[data-stim]");
+      const stimA = document.getElementById("stimA");
+      const stimB = document.getElementById("stimB");
+      stimBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          stimBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const s = btn.dataset.stim;
+          stimA.classList.toggle("dimmed", s === "B");
+          stimB.classList.toggle("dimmed", s === "A");
+        });
+      });
+
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
